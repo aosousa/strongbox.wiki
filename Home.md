@@ -1,1 +1,1 @@
-.
+[Repository Description](https://github.com/aosousa/strongbox/wiki/Repository-Description)
