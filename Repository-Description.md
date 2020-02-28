@@ -18,4 +18,4 @@ It remains a very active project, judging by the state of the repository as well
  * Strongbox web interface (https://github.com/strongbox/strongbox-web-ui) - web UI module for the artifact repository manager above. Issues for this component are also reported in the Strongbox service component. Written using the Angular framework (version 8) with 
 TypeScript as the primary language.
 
-The project is in a maintenance and primary evolution phase with a good amount of issues to address, and the main goal of providing support to more and more layout providers such as PyPi, Composer, and Yum. With this in mind, we believe it is an important project as it provides a secure, browser and platform-independent system to manage different kinds of artifacts in different projects.
+The project is in a maintenance and primarily evolution phase with a good amount of issues to address, and the main goal of providing support to more and more layout providers such as PyPi, Composer, and Yum. With this in mind, we believe it is an important project as it provides a secure, browser and platform-independent system to manage different kinds of artifacts in different projects.
