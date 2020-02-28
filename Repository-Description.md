@@ -7,7 +7,7 @@ Group C:
 * Bruno Nascimento (201800049)
 * Rafael Lima Joia (201902822)
 
-Strongbox is an open source artifact repository manager to host and manage artifacts in various popular formats such as Maven and NPM. The project has been around since July 2013, and has seen an increase in contributors since then, as seen in the image below.
+Strongbox is an open source artifact repository manager to host and manage artifacts in various popular formats such as Maven and NPM. The project has been around since July 2013, and has seen a continuous increase in contributors since then, as seen in the image below:
 
 ![](https://i.imgur.com/UwwFHE6.png)
 
