@@ -10,10 +10,40 @@ The web UI component of the Strongbox system [(strongbox-web-ui)](https://github
 * `tools/update-webdriver.js` - no code was changed, but the file was moved to a new `tools` folder created in the root path of the strongbox-web-ui-repository at the request of the repository owner in the issue;
 * `tools/antlr4-patch.js` - this file was created to replace the occurrences of `var fs = ...` with `var fs = false` in the files mentioned in the description above. This is the script that is now called by the patch-antlr4 script in `package.json`.
 
-**WIP: Design of the Fix**
+**WIP: Design of the fix**
 
 **Fix Source Code**: `antlr4-patch.js` file was created inside the new `tools` folder. This file uses the NPM package [replace-in-file](https://www.npmjs.com/package/replace-in-file) to replace portions of text in one or more files. In this case in particular, it replaces the occurrences of `var fs = ...` with `var = false` in two files: `node_modules/antlr4/CharStreams.js` and `node_modules/antlr4/FileStream.js`.
 
 ![antlr4-patch.js](https://i.imgur.com/eDB5xg5.png)
 
-This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/34)
+This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/34).
+
+***
+
+## Issue #2 - [Create a dashboard which shows live graphs of the current cpu, ram and some jvm stats](https://github.com/strongbox/strongbox/issues/1697)
+
+_Note: It should be noted that while RAM is also mentioned in the issue title and the list of tasks in the issue itself, it was later discovered that RAM usage statistics are actually not available through the Strongbox REST API, so it was not considered for this issue in the end._
+
+The Strongbox web view should have a dashboard page displaying a line chart each of the following statistics: CPU usage of the Strongbox service process, JVM live threads used by the Strongbox service process, JVM memory used by the Strongbox service. The information in these charts should be updated every 2 seconds, and the first record in the charts should be deleted from the data array after the first minute of requests is complete. After that, the first record in the data array is removed with every new request.
+
+**Source Code Files:**
+
+* All of the files inside `src/app/modules/dashboard`, particularly:
+    * `/pages/dashboard/components/cpu-stats` folder - Angular component and HTML page to display the CPU stats line chart
+    * `/pages/dashboard/components/jvm-stats` folder - Angular component and HTML page to display the JVM stats line charts
+    * `/services/dashboard-metrics.service.ts` - Angular service to create HTTP requests to the Strongbox REST API endpoints containing the needed information for the line charts
+    * `/dashboard-routing.module.ts` - Angular module to configure routing and access control to the dashboard component
+* `src/app/modules/core/code.module.ts` - This file was updated to include the ChartsModule from the [ng2-charts](https://valor-software.com/ng2-charts/) package
+* `src/app/app.routing.module.ts` - This file was updated to add the `admin/dashboard` route used for the new dashboard page
+
+**WIP: Design of the fix**
+
+**Fix Source Code**: These new Angular components were created to display the CPU and JVM statistics line charts. These component folders include an HTML template, a .scss file for styling purposes, a .spec.ts file used for component unit testing, and finally the actual Angular component (in a TypeScript file). An Angular service was also created in order to provide easy access to the Strongbox REST API endpoints to obtain the required information to display in the line charts.
+
+Both of these components (`CpuStatsComponent` and `JvmStatsComponent`) poll the service mentioned above every 2 seconds to update the data arrays used to populate the line charts. After the first minute of requests has passed, the first record in these arrays is eliminated, making it so they always have a maximum of 30 elements them. A kill switch was also added to both of them, specifically through the Angular ngOnDestroy lifecycle hook so that no further polling is done after the user navigates to another page in the web view.
+
+The core and app routing modules (described in the source code files section above) were also changed to include the ChartsModule required for the line charts and to add the route used for the dashboard page, respectively.
+
+**WIP: Show image of the page when ready**
+
+**WIP: Submit fix**
