@@ -46,4 +46,4 @@ The core and app routing modules (described in the source code files section abo
 
 **WIP: Show image of the page when ready**
 
-**WIP: Submit fix**
+This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/36).
