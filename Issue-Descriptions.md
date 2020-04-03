@@ -6,7 +6,7 @@ The web UI component of the Strongbox system [(strongbox-web-ui)](https://github
 
 ![Strongbox error](https://i.imgur.com/jeE23Bj.png)
 
-_Figure 1 - output of `npm install` on a Windows enviromnent before the issue was fixed_
+_Figure 1 - output of `npm install` on a Windows environment before the issue was fixed_
 
 **Source Code Files**:
 
@@ -20,7 +20,11 @@ _Figure 1 - output of `npm install` on a Windows enviromnent before the issue wa
 
 ![antlr4-patch.js](https://i.imgur.com/eDB5xg5.png)
 
-_Figure - antlr4-patch.js file created for this issue_
+_Figure 3 - antlr4-patch.js file created for this issue_
+
+![](https://i.imgur.com/EjPqUYz.png)
+
+_Figure 4 - output of `npm install` on a Windows environment after the issue was fixed_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/34).
 
