@@ -16,6 +16,8 @@ The web UI component of the Strongbox system [(strongbox-web-ui)](https://github
 
 ![antlr4-patch.js](https://i.imgur.com/eDB5xg5.png)
 
+_Figure - antlr4-patch.js file created for this issue_
+
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/34).
 
 ***
@@ -48,5 +50,7 @@ All of these components (`CpuStatsComponent`, `JvmLiveThreadsStatsComponent`, an
 The core and app routing modules (described in the source code files section above) were also changed to include the ChartsModule required for the line charts and to add the route used for the dashboard page, respectively.
 
 ![Dashboard Page](https://i.imgur.com/hEtd450.png)
+
+_Figure - Strongbox dashboard page_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/36).
