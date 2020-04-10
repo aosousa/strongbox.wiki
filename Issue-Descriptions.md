@@ -105,16 +105,27 @@ The solution involved print a message every second after each retry connection. 
 The implementation of the solution is below:
 ```
 private propagateRetryMessage(attempt: RetryAttempt) {
+    // set boot state to retry
+    this.state$.next(BootState.RETRY);
 
-    var delaySecond = Math.round(attempt.delay / 1000);
-        
-    timer(0, 1000).pipe(
-            take( delaySecond ),
-            finalize( () => this.message$.next(`Connecting...`) )
-        ).subscribe( val => {
-            this.message$.next(`Backend is down - retrying in ${delaySecond - val - 1}s`);   
+    let retryInSeconds = Math.round(attempt.delay / 1000) - 1;
+
+    timer(0, 1000)
+        .pipe(
+            take(retryInSeconds),
+            finalize(() => {
+                of(null)
+                    .pipe(delay(850), takeUntil(this.destroy$))
+                    .subscribe(() => this.message$.next('Connecting...'));
+            }),
+            takeUntil(this.destroy$)
+        )
+        .subscribe((number) => {
+            const remainingTime = retryInSeconds - number;
+            this.message$.next(`Backend is down - retrying in ${remainingTime}s`);
         });
 }
+
 ```
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/38).
