@@ -125,7 +125,6 @@ private propagateRetryMessage(attempt: RetryAttempt) {
             this.message$.next(`Backend is down - retrying in ${remainingTime}s`);
         });
 }
-
 ```
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/38).
