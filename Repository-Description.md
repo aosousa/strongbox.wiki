@@ -7,7 +7,7 @@ Group C:
 * Bruno Nascimento (201800049)
 * Rafael Lima Joia (201902822)
 
-([Strongbox])(https://strongbox.github.io/) is an open source artifact repository manager to host and manage artifacts in various popular formats such as Maven and NPM, also providing additional features such as user and user role management in the platform for better control of who can do what. The project has been around since July 2013, and has seen a continuous increase in contributors since then, as seen in the image below:
+[(Strongbox)](https://strongbox.github.io/) is an open source artifact repository manager to host and manage artifacts in various popular formats such as Maven and NPM, also providing additional features such as user and user role management in the platform for better control of who can do what. The project has been around since July 2013, and has seen a continuous increase in contributors since then, as seen in the image below:
 
 ![](https://i.imgur.com/UwwFHE6.png)
 
