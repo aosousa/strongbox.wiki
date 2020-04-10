@@ -18,13 +18,28 @@ _Figure 1 - output of `npm install` on a Windows environment before the issue wa
 
 **Fix Source Code**: `antlr4-patch.js` file was created inside the new `tools` folder. This file uses the NPM package [replace-in-file](https://www.npmjs.com/package/replace-in-file) to replace portions of text in one or more files. In this case in particular, it replaces the occurrences of `var fs = ...` with `var = false` in two files: `node_modules/antlr4/CharStreams.js` and `node_modules/antlr4/FileStream.js`.
 
-![antlr4-patch.js](https://i.imgur.com/eDB5xg5.png)
+Contents of antlr4-patch are as follows:
 
-_Figure 3 - antlr4-patch.js file created for this issue_
+````
+const replace = require('replace-in-file');
+const options = {
+    files: ['./node_modules/antlr4/CharStreams.js', './node_modules/antlr4/FileStream.js'],
+    from: /var fs.*/g,
+    to: 'var fs = false'
+};
+
+replace(options)
+    .then(results => {
+        console.log('Replacement results:', results);
+    })
+    .catch(error => {
+      console.log('Error occurred:', error);
+    });
+````
 
 ![](https://i.imgur.com/EjPqUYz.png)
 
-_Figure 4 - output of `npm install` on a Windows environment after the issue was fixed_
+_Figure 2 - output of `npm install` on a Windows environment after the issue was fixed_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/34).
 
@@ -59,7 +74,7 @@ The core and app routing modules (described in the source code files section abo
 
 ![Dashboard Page](https://i.imgur.com/hEtd450.png)
 
-_Figure 5 - Strongbox dashboard page_
+_Figure 3 - Strongbox dashboard page_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/36).
 
@@ -67,15 +82,15 @@ This fix was then submitted and approved in [this pull request](https://github.c
 
 ## Issue #3 - [Boot screen should actually countdown the remaining seconds until reconnect](https://github.com/strongbox/strongbox/issues/1694)
 
-The [(strongbox-web-ui)](https://github.com/strongbox/strongbox-web-ui/) can run independently from [(strongbox/strongbox)](https://github.com/strongbox/strongbox) during the development. When you start strongbox-web-ui via `npm start` or `ng serve` it becomes accessible at `localhost:4200`. When you hit that address you will see the "booting" screen which will try to connect to the backend at `localhost:48080` so it can report on the booting progress.
+The [(strongbox-web-ui)](https://github.com/strongbox/strongbox-web-ui/) component can run independently from [(strongbox/strongbox)](https://github.com/strongbox/strongbox) during the development. When you start strongbox-web-ui via `npm start` or `ng serve` it becomes accessible at `localhost:4200`. When you hit that address you will see the "booting" screen which will try to connect to the backend at `localhost:48080` so it can report on the booting progress.
 
-Before the fix, if the UI cannot connect to the backend for some reason (i.e. it's down or is not ready to accept incoming requests) it will try to reconnect infinitely and will report a message saying how many seconds it will wait before retrying.
+Before the fix, if the front-end module could not connect to the backend for some reason (i.e. it's down or is not ready to accept incoming requests) it will try to reconnect infinitely and will report a message saying how many seconds it will wait before retrying.
 
 ![strongbox-web-ui before the fix](https://user-images.githubusercontent.com/2303663/75832599-3d7d9b00-5dbf-11ea-9fe0-a2045b599c9b.png)
 
-_Figure 6 - Reported message while the backend is unavailable_
+_Figure 4 - Reported message while the backend is unavailable_
 
-To improve the reported message, it's necessary to make a timer to update the message on every second so that it would report retrying in X-1 until it hits 0 or something interrupts the timer (like this.destroy$). This can be achieved using [(`rxjs`)](https://www.learnrxjs.io/). Make sure to avoid memory leaks (i.e. use kill switch like takeUntil).
+To improve the reported message, it's necessary to make a timer to update the message on every second so that it would report retrying in X-1 until it hits 0 or something interrupts the timer (like this.destroy$). This can be achieved using [(`rxjs`)](https://www.learnrxjs.io/).
 
 **Source Code Files**:
 
@@ -84,7 +99,7 @@ To improve the reported message, it's necessary to make a timer to update the me
 **WIP: Design of the fix**
 
 **Fix Source Code**: We had to import some functions of `rxjs` library, specifically `timer`, `take`, `finalize`. We made a new method called `propagateRetryMessage` which accepts a `RetryAttempt` argument.
-After that, we call this `propagateRetryMessage(attempt)` from `onRetry`, in `retryWithConsecutiveBreak` parameter.
+After that, we call this `propagateRetryMessage(attempt)` method from `onRetry`, in `retryWithConsecutiveBreak` parameter.
 The solution involved print a message every second after each retry connection. We included a message 'Connecting...' after the timer hits 0.
 
 The implementation of the solution is below:
