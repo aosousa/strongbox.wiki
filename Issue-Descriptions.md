@@ -83,7 +83,7 @@ To improve the reported message, it's necessary to make a timer to update the me
 
 **WIP: Design of the fix**
 
-**Fix Source Code**: We had to import some functions of `rxjs` library, specifically the functions `timer`, `take`, `finalize`. We made a new method called `propagateRetryMessage` which accepts a `RetryAttempt` argument.
+**Fix Source Code**: We had to import some functions of `rxjs` library, specifically `timer`, `take`, `finalize`. We made a new method called `propagateRetryMessage` which accepts a `RetryAttempt` argument.
 After that, we call this `propagateRetryMessage(attempt)` from `onRetry`, in `retryWithConsecutiveBreak` parameter.
 The solution involved print a message every second after each retry connection. We included a message 'Connecting...' after the timer hits 0.
 
