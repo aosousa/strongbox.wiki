@@ -59,6 +59,47 @@ The core and app routing modules (described in the source code files section abo
 
 ![Dashboard Page](https://i.imgur.com/hEtd450.png)
 
-_Figure - Strongbox dashboard page_
+_Figure 5 - Strongbox dashboard page_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/36).
+
+***
+
+## Issue #3 - [Boot screen should actually countdown the remaining seconds until reconnect](https://github.com/strongbox/strongbox/issues/1694)
+
+The [(strongbox-web-ui)](https://github.com/strongbox/strongbox-web-ui/) can run independently from [(strongbox/strongbox)](https://github.com/strongbox/strongbox) during the development. When you start strongbox-web-ui via `npm start` or `ng serve` it becomes accessible at `localhost:4200`. When you hit that address you will see the "booting" screen which will try to connect to the backend at `localhost:48080` so it can report on the booting progress.
+
+Before the fix, if the UI cannot connect to the backend for some reason (i.e. it's down or is not ready to accept incoming requests) it will try to reconnect infinitely and will report a message saying how many seconds it will wait before retrying.
+
+![strongbox-web-ui before the fix](https://user-images.githubusercontent.com/2303663/75832599-3d7d9b00-5dbf-11ea-9fe0-a2045b599c9b.png)
+
+_Figure 6 - Reported message while the backend is unavailable_
+
+To improve the reported message, it's necessary to make a timer to update the message on every second so that it would report retrying in X-1 until it hits 0 or something interrupts the timer (like this.destroy$). This can be achieved using [(`rxjs`)](https://www.learnrxjs.io/). Make sure to avoid memory leaks (i.e. use kill switch like takeUntil).
+
+**Source Code Files**:
+
+* `boot.progress.service.ts` - specifically on the method connect(), on `retryWithConsecutiveBreak` parameter, which defines when the callback function `onRetry` is invoked;
+
+**WIP: Design of the fix**
+
+**Fix Source Code**: We had to import some functions of `rxjs` library, specifically the functions `timer`, `take`, `finalize`. We made a new method called `propagateRetryMessage` which accepts a `RetryAttempt` argument.
+After that, we call this `propagateRetryMessage(attempt)` from `onRetry`, in `retryWithConsecutiveBreak` parameter.
+The solution involved print a message every second after each retry connection. We included a message 'Connecting...' after the timer hits 0.
+
+The implementation of the solution is below:
+```
+    private propagateRetryMessage(attempt: RetryAttempt) {
+
+        var delaySecond = Math.round(attempt.delay / 1000);
+        
+        timer(0, 1000).pipe(
+                take( delaySecond ),
+                finalize( () => this.message$.next(`Connecting...`) )
+            ).subscribe( val => {
+                this.message$.next(`Backend is down - retrying in ${delaySecond - val - 1}s`);   
+            });
+    }
+```
+
+This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/38).
