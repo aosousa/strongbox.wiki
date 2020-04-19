@@ -72,17 +72,33 @@ live threads stats line chart
 * `src/app/modules/dashboard/dashboard.module.ts` - Module created for the dashboard page. This file is used to set the required imports for the page to work properly (e.g. the ChartsModule from the [ng2-charts](https://valor-software.com/ng2-charts/) package), to declare the components that the module requires (`DashboardComponent`, `CpuStatsComponent`, `JvmLiveThreadsStatsComponent`, `JvmMemoryStatsComponent`), as well as the service providers required (`DashboardMetricsService`)
 * `src/app/app.routing.module.ts` - This file was updated to add the `admin/dashboard` route used for the new dashboard page
 
-**WIP: Design of the fix**
-
 **Fix Source Code**: These new Angular components were created to display the CPU and JVM statistics line charts. These component folders include an HTML template, a .scss file for styling purposes, a .spec.ts file used for component unit testing, and finally the actual Angular component (in a TypeScript file). An Angular service was also created in order to provide easy access to the Strongbox REST API endpoints to obtain the required information to display in the line charts.
 
 All of these components (`CpuStatsComponent`, `JvmLiveThreadsStatsComponent`, and `JvmMemoryStatsComponent`) poll the appropriate endpoint from the service mentioned above every 2 seconds to update the data arrays used to populate the line charts. After the first minute of requests has passed, the first record in these arrays is eliminated, making it so they always have a maximum of 30 elements. A kill switch was also added to all of these components, specifically through the Angular ngOnDestroy lifecycle hook so that no further polling is done after the user navigates to another page in the web view.
 
 The core and app routing modules (described in the source code files section above) were also changed to include the ChartsModule required for the line charts and to add the route used for the dashboard page, respectively.
 
+**Design of the fix:** As with in the first issue, we first brought up the problem to the repository's owners in their chat, namely the fact that there was a tab for a Dashboard page on the website, but the page itself did not exist, returning only a 404 Not Found error. The owners said that it was only a placeholder button, and that nothing for the page itself was added to the code at that time. We were asked if we would like to work on that, as the Strongbox API already had an endpoint to get the resource usage of the Strongbox process. Sure enough, we agreed and the issue was created on the repository, with a very detailed list of tasks to follow.
+
+We first made some tests with the npm package suggested to create the graphs themselves ([ng2-charts](https://github.com/valor-software/ng2-charts)) to better understand how it worked, and from there started to implement the fix as described in the previous section. 
+
+During this implementation process, we got into contact with the repository owners again to get a better idea of how this page should work. Should we have a tabbed view where each tab would show one specific graph? Should all of the graphs be presented in one page instead? We received a mockup of the page shortly after, which we used to guide our implementation of the page, and is presented below.
+
+![](https://i.imgur.com/5HXzJsf.png)
+
+_Figure 4 - Mockup of the Strongbox dashboard page_
+
+After completing our implementation of the page following the steps presented in the previous section, we presented our results to the owners in the form of a screenshot of the page at that time, which is displayed below:
+
+![](https://i.imgur.com/897PDm4.png)
+
+_Figure 5 - Initial implementation of the Strongbox dashboarg page_
+
+The owners agreed that the implementation of the graphs was as they expected, and required only some minor visual changes to the graphs before the pull request was created. After those were put in place, we ended up with the following design:
+
 ![Dashboard Page](https://i.imgur.com/hEtd450.png)
 
-_Figure 4 - Strongbox dashboard page_
+_Figure 6 - Strongbox dashboard page that was approved by the owners of the repository_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/36).
 
@@ -96,7 +112,7 @@ Before the fix, if the front-end module could not connect to the backend for som
 
 ![strongbox-web-ui before the fix](https://user-images.githubusercontent.com/2303663/75832599-3d7d9b00-5dbf-11ea-9fe0-a2045b599c9b.png)
 
-_Figure 6 - Reported message while the backend is unavailable_
+_Figure 7 - Reported message while the backend is unavailable_
 
 To improve the reported message, it's necessary to make a timer to update the message on every second so that it would report retrying in X-1 until it hits 0 or something interrupts the timer (like this.destroy$). This can be achieved using [(`rxjs`)](https://www.learnrxjs.io/).
 
