@@ -6,7 +6,7 @@ The web UI component of the Strongbox system [(strongbox-web-ui)](https://github
 
 ![Strongbox error](https://i.imgur.com/jeE23Bj.png)
 
-_Figure 1 - output of `npm install` on a Windows environment before the issue was fixed_
+_Figure 1 - Output of `npm install` on a Windows environment before the issue was fixed_
 
 **Source Code Files**:
 
@@ -37,7 +37,7 @@ replace(options)
 
 ![](https://i.imgur.com/EjPqUYz.png)
 
-_Figure 2 - output of `npm install` on a Windows environment after the issue was fixed_
+_Figure 2 - Output of `npm install` on a Windows environment after the issue was fixed_
 
 **Design of the fix:** As fixing this was of extreme importance before starting on other issues that were better fits for the theme of the practical assignment, we immediately presented the problem in the repository's owners' [chat](https://chat.carlspring.org/) to see if it was something on our end, or if it was an issue with the repository. After presenting and discussing the problem, they discovered that it was indeed an issue with the repository. As Windows environments tend to not be the primary focus of this repository, it was left undetected for a while. We were then asked if we would like to solve the problem, as it was a relatively easy fix, and a good issue to learn how to contribute to this repository in specific before moving on to other issues, so that would not be a stumbling block by then.
 
@@ -47,7 +47,7 @@ After implementing the fix for this issue, we tried installing the repository's 
 
 ![](https://i.imgur.com/b2phtNh.png)
 
-_Figure 3 - activity diagram representing the behavior of `npm install` after the issue was fixed_
+_Figure 3 - Activity diagram representing the behavior of `npm install` after the issue was fixed_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/34).
 
@@ -100,6 +100,9 @@ The owners agreed that the implementation of the graphs was as they expected, an
 
 _Figure 6 - Strongbox dashboard page that was approved by the owners of the repository_
 
+
+_Figure 7 - Diagram representing the behavior of the Dashboard component responsible for updating the graphs every 2 seconds_
+
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/36).
 
 ***
@@ -112,15 +115,13 @@ Before the fix, if the front-end module could not connect to the backend for som
 
 ![strongbox-web-ui before the fix](https://user-images.githubusercontent.com/2303663/75832599-3d7d9b00-5dbf-11ea-9fe0-a2045b599c9b.png)
 
-_Figure 7 - Reported message while the backend is unavailable_
+_Figure 8 - Reported message while the backend is unavailable_
 
 To improve the reported message, it's necessary to make a timer to update the message on every second so that it would report retrying in X-1 until it hits 0 or something interrupts the timer (like this.destroy$). This can be achieved using [(`rxjs`)](https://www.learnrxjs.io/).
 
 **Source Code Files**:
 
 * `boot.progress.service.ts` - specifically on the method connect(), on `retryWithConsecutiveBreak` parameter, which defines when the callback function `onRetry` is invoked;
-
-**WIP: Design of the fix**
 
 **Fix Source Code**: We had to import some functions of `rxjs` library, specifically `timer`, `take`, `finalize`. We made a new method called `propagateRetryMessage` which accepts a `RetryAttempt` argument.
 After that, we call this `propagateRetryMessage(attempt)` method from `onRetry`, in `retryWithConsecutiveBreak` parameter.
@@ -150,5 +151,13 @@ private propagateRetryMessage(attempt: RetryAttempt) {
         });
 }
 ```
+
+**Design of the fix:** Contrary to the first two issues, which were brought up by ourselves, we found this one in the repository's list of issues. We talked to the owners of the repository to see if we could work on it, but they explained to us that it was actually brought up by a student working on a similar project as ours for their university - contribute to open source repositories. Being in the same position as this student, we completely understood and set that issue aside for a while. However, after a few weeks without updates to the issue, and no response from the student to the owners' enquiries in the chat, we figured it would be worth a shot to ask them again if we could now work on the issue then, and sure enough they agreed.
+
+As mentioned in the issue, the main code for the booting screen is located in `boot-progress.service.ts`, so the first step was to look at that file and understand how the "Backend is down - retrying in ..." message was displayed, and how we could change this service in order to update every second, instead of after another unsuccessful attempt at connecting with the back-end.
+
+After successfully understanding what methods in this file were the most important and which ones we had to change, a solution was reached following the steps described in the previous section.
+
+_Figure 9 - Diagram representing the behavior of this page after our fix_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/38).
