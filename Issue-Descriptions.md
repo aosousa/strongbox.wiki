@@ -45,6 +45,8 @@ After we agreed to work on this issue, it was created on the repository's issue 
 
 After implementing the fix for this issue, we tried installing the repository's dependencies once again by running the `npm install` command, and sure enough it was successful: files `node_modules/antlr4/FileStream.js` and `node_modules/antlr4/CharStreams.js` had their contents replaced. However, this fix would be worthless if we just fixed it on Windows but ended up leading to errors on environments that did not have this problem, such as Linux or MacOS ones. So, we tested this fix on those environments before proceeding with a pull request, and we got successful results once again.
 
+![](https://i.imgur.com/b2phtNh.png)
+
 _Figure 3 - activity diagram representing the behavior of `npm install` after the issue was fixed_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/34).
