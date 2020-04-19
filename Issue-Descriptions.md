@@ -100,8 +100,9 @@ The owners agreed that the implementation of the graphs was as they expected, an
 
 _Figure 6 - Strongbox dashboard page that was approved by the owners of the repository_
 
+![](https://i.imgur.com/DnwRzCH.png)
 
-_Figure 7 - Diagram representing the behavior of the Dashboard component responsible for updating the graphs every 2 seconds_
+_Figure 7 - Activity diagram representing the Dashboard page behavior_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/36).
 
@@ -158,6 +159,8 @@ As mentioned in the issue, the main code for the booting screen is located in `b
 
 After successfully understanding what methods in this file were the most important and which ones we had to change, a solution was reached following the steps described in the previous section.
 
-_Figure 9 - Diagram representing the behavior of this page after our fix_
+![](https://i.imgur.com/aaV5MCI.png)
+
+_Figure 9 - Activity diagram representing the behavior of this page after our fix_
 
 This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/38).
