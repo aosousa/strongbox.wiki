@@ -49,7 +49,7 @@ After implementing the fix for this issue, we tried installing the repository's 
 
 _Figure 3 - Activity diagram representing the behavior of `npm install` after the issue was fixed_
 
-This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/34).
+The fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/34).
 
 ***
 
@@ -104,7 +104,7 @@ _Figure 6 - Strongbox dashboard page that was approved by the owners of the repo
 
 _Figure 7 - Activity diagram representing the Dashboard page behavior_
 
-This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/36).
+The feature was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/36).
 
 ***
 
