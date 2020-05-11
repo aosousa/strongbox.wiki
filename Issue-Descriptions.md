@@ -2,7 +2,7 @@
 
 ## Issue #1 - [Fix strongbox-web-ui installation in Windows](https://github.com/strongbox/strongbox/issues/1690)
 
-The web UI component of the Strongbox system [(strongbox-web-ui)](https://github.com/strongbox/strongbox-web-ui/) was not building properly in Windows operating systems. This component is configured to, after the execution of `npm install`, execute 3 scripts, one of which (patch-antlr4) replaces the occurrences of `var fs = ...` with `var fs = false` in a couple of files (`node_modules/antlr4/CharStreams.js` and `node_modules/antlr4/FileStream.js`). The script was using hardcoded Linux/Unix, which was leading to errors when the patch-antlr4 script was executed in a Windows environment.
+The web UI component of the Strongbox system [(strongbox-web-ui)](https://github.com/strongbox/strongbox-web-ui/) was not building properly in Windows operating systems. This component is configured to, after the execution of `npm install`, execute 3 scripts, one of which (patch-antlr4) replaces the occurrences of `var fs = ...` with `var fs = false` in a couple of files (`node_modules/antlr4/CharStreams.js` and `node_modules/antlr4/FileStream.js`). The script was using hardcoded Linux/Unix paths, which was leading to errors when the patch-antlr4 script was executed in a Windows environment.
 
 ![Strongbox error](https://i.imgur.com/jeE23Bj.png)
 
