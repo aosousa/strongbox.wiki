@@ -112,13 +112,13 @@ The feature was then submitted and approved in [this pull request](https://githu
 
 The [(strongbox-web-ui)](https://github.com/strongbox/strongbox-web-ui/) component can run independently from [(strongbox/strongbox)](https://github.com/strongbox/strongbox) during the development. When you start strongbox-web-ui via `npm start` or `ng serve` it becomes accessible at `localhost:4200`. When you hit that address you will see the "booting" screen which will try to connect to the backend at `localhost:48080` so it can report on the booting progress.
 
-Before the fix, if the front-end module could not connect to the backend for some reason (i.e. it's down or is not ready to accept incoming requests) it will try to reconnect infinitely and will report a message saying how many seconds it will wait before retrying.
+Before the fix, if the front-end module could not connect to the backend for some reason (i.e. it's down or not ready to accept incoming requests) it will constantly try to reconnect, displaying a message saying how many seconds it will wait before retrying again.
 
 ![strongbox-web-ui before the fix](https://user-images.githubusercontent.com/2303663/75832599-3d7d9b00-5dbf-11ea-9fe0-a2045b599c9b.png)
 
 _Figure 8 - Reported message while the backend is unavailable_
 
-To improve the reported message, it's necessary to make a timer to update the message on every second so that it would report retrying in X-1 until it hits 0 or something interrupts the timer (like this.destroy$). This can be achieved using [(`rxjs`)](https://www.learnrxjs.io/).
+To improve the reported message, it's necessary to make a timer to update the message on every second so that it would show "retrying in X-1 s" until it hits 0, or until something interrupts the timer (like the `this.destroy$` kill switch). This can be achieved using [`rxjs`](https://www.learnrxjs.io/).
 
 **Source Code Files**:
 
@@ -153,7 +153,7 @@ private propagateRetryMessage(attempt: RetryAttempt) {
 }
 ```
 
-**Design of the fix:** Contrary to the first two issues, which were brought up by ourselves, we found this one in the repository's list of issues. We talked to the owners of the repository to see if we could work on it, but they explained to us that it was actually brought up by a student working on a similar project as ours for their university - contribute to open source repositories. Being in the same position as this student, we completely understood and set that issue aside for a while. However, after a few weeks without updates to the issue, and no response from the student to the owners' enquiries in the chat, we figured it would be worth a shot to ask them again if we could now work on the issue then, and sure enough they agreed.
+**Design of the fix:** Contrary to the first two issues, which were brought up by ourselves, we found this one in the repository's list of issues. We talked to the owners of the repository to see if we could work on it, but they explained to us that it was actually brought up by a student working on a similar practical assignment for their university - contribute to open source repositories. Being in the same position as this student, we completely understood and set that issue aside for a while. However, after a few weeks without updates to the issue, and no response from the student to the owners' enquiries in the chat, we figured it would be worth a shot to ask them again if we could now work on the issue then, and sure enough they agreed.
 
 As mentioned in the issue, the main code for the booting screen is located in `boot-progress.service.ts`, so the first step was to look at that file and understand how the "Backend is down - retrying in ..." message was displayed, and how we could change this service in order to update every second, instead of after another unsuccessful attempt at connecting with the back-end.
 
@@ -163,4 +163,4 @@ After successfully understanding what methods in this file were the most importa
 
 _Figure 9 - Activity diagram representing the behavior of this page after our fix_
 
-This fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/38).
+The fix was then submitted and approved in [this pull request](https://github.com/strongbox/strongbox-web-ui/pull/38).
